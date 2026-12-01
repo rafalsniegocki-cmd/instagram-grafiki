@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1350px; }
+  body {
+    font-family: "Inter", "Poppins", sans-serif;
+    background: #0f2a2e;
+    color: #f4f7f5;
+    position: relative;
+    overflow: hidden;
+  }
+  .glow {
+    position: absolute; width: 900px; height: 900px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(46,170,110,0.28) 0%, rgba(46,170,110,0) 65%);
+    top: -260px; right: -320px;
+  }
+  .wrap { position: relative; padding: 84px 84px 0 84px; height: 100%; }
+  .brand {
+    font-family: "Poppins", sans-serif; font-weight: 600; font-size: 30px;
+    letter-spacing: 0.2px; color: #cfe9dc;
+  }
+  .brand b { color: #3fc283; font-weight: 700; }
+  h1 {
+    font-family: "Poppins", sans-serif; font-weight: 700;
+    font-size: 92px; line-height: 1.04; margin-top: 110px; max-width: 640px;
+    letter-spacing: -1.5px;
+  }
+  h1 em { font-style: normal; color: #3fc283; }
+  .price {
+    margin-top: 56px; display: inline-flex; align-items: baseline; gap: 18px;
+    background: #f4f7f5; color: #0f2a2e; border-radius: 22px; padding: 22px 38px;
+  }
+  .price small { font-size: 34px; font-weight: 600; }
+  .price strong { font-family: "Poppins", sans-serif; font-size: 84px; font-weight: 700; letter-spacing: -1px; }
+  ul { list-style: none; margin-top: 70px; }
+  li {
+    font-size: 38px; font-weight: 500; line-height: 1.25; margin-bottom: 26px;
+    display: flex; align-items: center; gap: 22px; color: #e3efe9;
+  }
+  li::before {
+    content: ""; flex: 0 0 40px; height: 40px; border-radius: 50%;
+    background: #3fc283 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M5 12.5l4.2 4.2L19 7' fill='none' stroke='%230f2a2e' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/24px no-repeat;
+  }
+  .scale {
+    position: absolute; right: 84px; top: 300px; display: flex; flex-direction: column; gap: 14px;
+    align-items: flex-end;
+  }
+  .bar {
+    height: 58px; border-radius: 6px 0 0 6px; position: relative;
+    font-family: "Poppins", sans-serif; font-weight: 700; font-size: 34px; color: #fff;
+    display: flex; align-items: center; padding-left: 18px;
+    clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%);
+    padding-right: 34px;
+  }
+  .footer {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 128px;
+    background: #3fc283; color: #0f2a2e;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 84px;
+    font-family: "Poppins", sans-serif; font-weight: 600; font-size: 34px;
+  }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="brand">Świadectwa<b>Energetyczne</b>24</div>
+    <h1>Świadectwo energetyczne <em>w&nbsp;6&nbsp;godzin</em></h1>
+    <div class="price"><strong>99 zł</strong><small>brutto</small></div>
+    <ul>
+      <li>Każde świadectwo w PDF</li>
+      <li>Wpis do rejestru CRCEB</li>
+      <li>Ważne 10 lat</li>
+      <li>Mieszkania, domy, lokale — cała Polska</li>
+    </ul>
+    <div class="scale">
+      <div class="bar" style="width:150px;background:#1a9850">A</div>
+      <div class="bar" style="width:180px;background:#66bd63">B</div>
+      <div class="bar" style="width:210px;background:#a6d96a">C</div>
+      <div class="bar" style="width:240px;background:#d9c83a">D</div>
+      <div class="bar" style="width:270px;background:#fdae61">E</div>
+      <div class="bar" style="width:300px;background:#f46d43">F</div>
+      <div class="bar" style="width:330px;background:#d73027">G</div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>swiadectwa-energetyczne24.pl</span>
+    <span>793 065 295</span>
+  </div>
+</body>
+</html>
