@@ -1,0 +1,37 @@
+# Tematy postów
+
+Oznaczaj wykorzystane tematy jako `[x]` i dopisuj datę. Każdy fakt prawny sprawdź w oficjalnych źródłach przed publikacją.
+
+## Poniedziałek – karuzele edukacyjne
+
+- [ ] Kiedy potrzebujesz świadectwa charakterystyki energetycznej (sprzedaż, najem, nowy budynek)
+- [ ] Co oznaczają wskaźniki EP, EK i EU na świadectwie
+- [ ] Jak zamówić świadectwo online – krok po kroku
+- [ ] Brak świadectwa przy sprzedaży lub najmie – co grozi według przepisów
+- [ ] Świadectwo a akt notarialny – co musi wiedzieć sprzedający
+- [ ] 5 mitów o świadectwach energetycznych
+- [ ] Jakie informacje o nieruchomości przygotować do świadectwa
+- [ ] Świadectwo dla lokalu użytkowego i biura
+- [ ] Kiedy świadectwo traci ważność przed upływem 10 lat
+- [ ] Czym jest rejestr CRCEB i jak sprawdzić, czy świadectwo jest w nim wpisane
+- [ ] Jak poprawić wynik EP – proste usprawnienia w domu
+
+## Środa – Reels (jedna porada)
+
+- [ ] Świadectwo jest ważne 10 lat – chyba że…
+- [ ] Akt notarialny jutro rano? Jest na to sposób (wersja ekspresowa)
+- [ ] Kto może wystawić świadectwo charakterystyki energetycznej
+- [ ] Ile trwa przygotowanie świadectwa
+- [ ] Czy każdy budynek potrzebuje świadectwa? (wyjątki z przepisów)
+- [ ] PDF czy oryginał na papierze – co wybrać
+- [ ] Najczęstszy błąd sprzedających mieszkanie
+
+## Piątek – oferta i pytania klientów
+
+- [x] Oferta: każde świadectwo w PDF za 99 zł brutto (2026-12-01)
+- [ ] Jedna cena dla mieszkania, domu i lokalu
+- [ ] Jak wygląda zamówienie od płatności do PDF-a
+- [ ] Pytanie klienta: czy świadectwo w PDF jest ważne?
+- [ ] Obsługujemy całą Polskę
+- [ ] Wersja ekspresowa za 149 zł – dla kogo
+- [ ] Zapraszamy do pytań w wiadomościach prywatnych
