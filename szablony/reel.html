@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<!--
+  Szablon Reels 1080×1920 (9:16) w stylu oferta.html.
+  Animacja jest sterowana czasem: REEL.setTime(t) ustawia stan klatki dla sekundy t,
+  więc render_reel.py robi każdą klatkę deterministycznie. Otwarty w przeglądarce kręci się w pętli.
+
+  Jak budować kolejny Reels:
+  - <body data-duration="…"> to długość filmu w sekundach (8–30 s).
+  - Każda scena to <section class="scene" data-start="…" data-end="…"> (sekundy filmu).
+  - Elementy w scenie mają data-in="…" (sekundy OD POCZĄTKU SCENY), opcjonalnie data-dur, data-ease
+    (out | inout | back | linear) i data-fx (up | left | right | pop | drop | tilt | none | var).
+    fx="var" nie rusza elementu, tylko ustawia zmienną CSS --p (0→1) do własnych animacji (np. pasek).
+  - Bezpieczny obszar tekstu: y 300–1620, x 84–996 (Instagram zasłania górę, dół i prawą krawędź).
+  - Na siatce profilu okładka jest przycinana do środka (ok. y 240–1680), więc najważniejsze rzeczy trzymaj w środku.
+-->
+<style>
+  :root {
+    --bg: #0f2a2e; --green: #3fc283; --text: #f4f7f5; --muted: #cfe9dc;
+    --soft: #9fc2b3; --body: #e3efe9; --red: #f46d43;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; }
+  body {
+    font-family: "Inter", "Poppins", sans-serif;
+    background: var(--bg); color: var(--text);
+    position: relative; overflow: hidden;
+  }
+  .glow {
+    position: absolute; width: 1250px; height: 1250px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(46,170,110,0.28) 0%, rgba(46,170,110,0) 65%);
+    top: -400px; right: -460px;
+  }
+  .brand {
+    position: absolute; top: 150px; left: 84px;
+    font-family: "Poppins", sans-serif; font-weight: 600; font-size: 34px;
+    letter-spacing: 0.2px; color: var(--muted);
+  }
+  .brand b { color: var(--green); font-weight: 700; }
+  .footer {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 140px;
+    background: var(--green); color: var(--bg);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 84px;
+    font-family: "Poppins", sans-serif; font-weight: 600; font-size: 36px;
+  }
+
+  .scene {
+    position: absolute; left: 84px; right: 84px; top: 290px; height: 1320px;
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  }
+  .head { position: relative; align-self: stretch; }
+  .h { font-family: "Poppins", sans-serif; font-weight: 700; letter-spacing: -1.5px; line-height: 1.04; }
+  .h em { font-style: normal; color: var(--green); }
+  .line { display: block; }
+  .h1 { font-size: 90px; margin-top: 44px; }
+  .h2 { font-size: 96px; }
+  .body {
+    font-size: 48px; font-weight: 500; line-height: 1.32; color: var(--body);
+    margin-top: 44px; max-width: 900px;
+  }
+  .src { font-size: 28px; font-weight: 500; color: var(--soft); margin-top: 60px; }
+
+  /* Scena: hasło */
+  .tag {
+    display: inline-block; margin-top: 30px;
+    border: 3px solid var(--green); color: var(--green); border-radius: 999px;
+    font-family: "Poppins", sans-serif; font-weight: 600; font-size: 30px;
+    letter-spacing: 4px; text-transform: uppercase; padding: 8px 26px 6px;
+  }
+  .big {
+    font-family: "Poppins", sans-serif; font-weight: 700; font-size: 270px;
+    line-height: 0.95; letter-spacing: -8px; color: var(--green); margin-top: 40px;
+    transform-origin: left center;
+  }
+  .pill {
+    display: inline-block; margin-top: 56px; transform-origin: left center;
+    background: var(--text); color: var(--bg); border-radius: 26px;
+    font-family: "Poppins", sans-serif; font-weight: 700; font-size: 76px;
+    letter-spacing: -1px; padding: 14px 44px 18px;
+  }
+  .scale {
+    position: absolute; right: 0; top: 30px;
+    display: flex; flex-direction: column; gap: 12px; align-items: flex-end;
+  }
+  .bar {
+    height: 54px; border-radius: 6px 0 0 6px;
+    font-family: "Poppins", sans-serif; font-weight: 700; font-size: 32px; color: #fff;
+    display: flex; align-items: center; padding-left: 18px; padding-right: 34px;
+    clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 50%, calc(100% - 24px) 100%, 0 100%);
+  }
+
+  /* Scena: oś czasu */
+  .timeline { margin-top: 150px; align-self: stretch; }
+  .track { position: relative; height: 44px; border-radius: 22px; background: rgba(244,247,245,0.12); }
+  .fill {
+    position: absolute; left: 0; top: 0; bottom: 0; border-radius: 22px;
+    width: calc(var(--p, 0) * 100%); background: var(--green);
+  }
+  .cut {
+    position: absolute; left: 42%; right: 0; top: 0; bottom: 0; border-radius: 0 22px 22px 0;
+    background: repeating-linear-gradient(-45deg, #f46d43 0 16px, #c94a2c 16px 32px);
+  }
+  .marker-pos { position: absolute; left: 42%; top: -112px; width: 0; }
+  .marker {
+    width: 260px; margin-left: -130px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .marker span {
+    background: var(--text); color: var(--bg); border-radius: 14px;
+    font-family: "Poppins", sans-serif; font-weight: 700; font-size: 36px; padding: 6px 24px 4px;
+  }
+  .marker i { display: block; width: 6px; height: 104px; background: var(--text); border-radius: 3px; margin-top: 6px; }
+  .tl-labels {
+    display: flex; justify-content: space-between; margin-top: 22px;
+    font-size: 32px; font-weight: 600; color: var(--soft);
+  }
+  .tl-note {
+    margin-top: 18px; text-align: right; color: var(--red);
+    font-family: "Poppins", sans-serif; font-weight: 700; font-size: 44px;
+  }
+
+  /* Scena: lista */
+  .works { list-style: none; margin-top: 70px; }
+  .works li {
+    display: flex; align-items: center; gap: 36px; margin-bottom: 44px;
+    font-family: "Poppins", sans-serif; font-weight: 600; font-size: 58px; letter-spacing: -0.5px;
+  }
+  .ico {
+    flex: 0 0 124px; height: 124px; border-radius: 50%; background: var(--green);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ico svg { width: 66px; height: 66px; fill: none; stroke: var(--bg); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Scena: dokument */
+  .doc-pos { align-self: flex-end; margin: 70px 30px 0 0; }
+  .doc {
+    width: 400px; height: 500px; background: var(--text); border-radius: 26px;
+    padding: 38px 36px; position: relative; box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+  }
+  .doc-title { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 22px; line-height: 1.25; color: var(--bg); letter-spacing: 0.5px; }
+  .doc-line { height: 12px; border-radius: 6px; background: #d6e1dc; margin-top: 16px; }
+  .doc-scale { margin-top: 28px; display: flex; flex-direction: column; gap: 7px; }
+  .doc-scale div { height: 20px; border-radius: 3px 0 0 3px; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%); }
+  .badge-pos { position: absolute; right: -44px; bottom: -44px; }
+  .badge {
+    width: 150px; height: 150px; border-radius: 50%; background: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 0 10px var(--bg);
+  }
+  .badge svg { width: 80px; height: 80px; fill: none; stroke: var(--bg); stroke-width: 2.6; stroke-linecap: round; }
+
+  /* Scena: wezwanie do działania */
+  .card {
+    margin-top: 70px; align-self: stretch; background: var(--text); color: var(--bg); border-radius: 30px;
+    padding: 40px 44px 44px;
+  }
+  .card-k { font-size: 36px; font-weight: 600; color: #3d6b62; }
+  .card-site { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 47px; letter-spacing: -0.5px; margin-top: 6px; }
+  .card-tel {
+    display: flex; align-items: center; gap: 20px; margin-top: 26px;
+    font-family: "Poppins", sans-serif; font-weight: 700; font-size: 66px; letter-spacing: -0.5px;
+  }
+  .card-tel svg { width: 64px; height: 64px; fill: var(--green); }
+  .hscale { display: flex; gap: 10px; margin-top: 90px; align-self: stretch; }
+  .hscale div {
+    flex: 1; height: 76px; border-radius: 8px 0 0 8px;
+    font-family: "Poppins", sans-serif; font-weight: 700; font-size: 36px; color: #fff;
+    display: flex; align-items: center; padding-left: 20px;
+    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%);
+  }
+</style>
+</head>
+<body data-duration="23.5">
+  <div class="glow"></div>
+  <div class="brand">Świadectwa<b>Energetyczne</b>24</div>
+
+  <!-- 1. Hasło -->
+  <section class="scene" data-start="0" data-end="4.4">
+    <div class="head">
+      <div class="tag" data-in="0.05">Porada</div>
+      <h1 class="h h1">
+        <span class="line" data-in="0.2">Świadectwo</span>
+        <span class="line" data-in="0.4">energetyczne</span>
+        <span class="line" data-in="0.6">jest ważne</span>
+      </h1>
+      <div class="scale">
+        <div class="bar" data-in="0.30" data-fx="right" style="width:130px;background:#1a9850">A</div>
+        <div class="bar" data-in="0.38" data-fx="right" style="width:155px;background:#66bd63">B</div>
+        <div class="bar" data-in="0.46" data-fx="right" style="width:180px;background:#a6d96a">C</div>
+        <div class="bar" data-in="0.54" data-fx="right" style="width:205px;background:#d9c83a">D</div>
+        <div class="bar" data-in="0.62" data-fx="right" style="width:230px;background:#fdae61">E</div>
+        <div class="bar" data-in="0.70" data-fx="right" style="width:255px;background:#f46d43">F</div>
+        <div class="bar" data-in="0.78" data-fx="right" style="width:280px;background:#d73027">G</div>
+      </div>
+    </div>
+    <div class="big" data-in="1.0" data-fx="pop" data-dur="0.7">10 lat</div>
+    <div class="pill" data-in="2.1" data-fx="pop" data-dur="0.6">…chyba że</div>
+  </section>
+
+  <!-- 2. Kiedy traci ważność -->
+  <section class="scene" data-start="4.4" data-end="10.0">
+    <h2 class="h h2">
+      <span class="line" data-in="0.1">Traci ważność</span>
+      <span class="line" data-in="0.25"><em>wcześniej,</em></span>
+    </h2>
+    <p class="body" data-in="0.5">jeśli po pracach budowlanych lub instalacyjnych zmieniła się charakterystyka energetyczna budynku lub lokalu.</p>
+    <div class="timeline" data-in="1.2">
+      <div class="track">
+        <div class="fill" data-fx="var" data-in="1.4" data-dur="1.3" data-ease="inout"></div>
+        <div class="cut" data-fx="none" data-in="3.2" data-dur="0.4"></div>
+        <div class="marker-pos">
+          <div class="marker" data-fx="drop" data-in="2.8" data-dur="0.5" data-ease="back"><span>remont</span><i></i></div>
+        </div>
+      </div>
+      <div class="tl-labels"><span>dzień sporządzenia</span><span>10 lat</span></div>
+      <div class="tl-note" data-in="3.4">świadectwo nieważne</div>
+    </div>
+    <p class="src" data-in="1.0">Podstawa: art. 14 ustawy o charakterystyce energetycznej budynków</p>
+  </section>
+
+  <!-- 3. Przykłady -->
+  <section class="scene" data-start="10.0" data-end="14.6">
+    <h2 class="h h2">
+      <span class="line" data-in="0.1">Przykłady</span>
+      <span class="line" data-in="0.25"><em>takich prac:</em></span>
+    </h2>
+    <ul class="works">
+      <li data-in="0.6" data-fx="left">
+        <span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M4 12h16"/></svg></span>
+        Wymiana okien
+      </li>
+      <li data-in="1.0" data-fx="left">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M8.5 20v-7.5h7V20" stroke-dasharray="1.6 1.6"/></svg></span>
+        Docieplenie budynku
+      </li>
+      <li data-in="1.4" data-fx="left">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3c.5 3 4.5 5 4.5 10a4.5 4.5 0 0 1-9 0c0-2.2 1-3.6 2.2-4.6.1 1.6.9 2.7 2 3.1C11.4 9 11 6 12 3z"/></svg></span>
+        Wymiana źródła ciepła
+      </li>
+    </ul>
+    <p class="body" data-in="2.0">…jeśli zmieniły charakterystykę energetyczną budynku.</p>
+    <p class="src" data-in="2.0">Źródło: gov.pl</p>
+  </section>
+
+  <!-- 4. Porada praktyczna -->
+  <section class="scene" data-start="14.6" data-end="19.0">
+    <h2 class="h h2">
+      <span class="line" data-in="0.1">Sprzedajesz</span>
+      <span class="line" data-in="0.25">lub wynajmujesz</span>
+      <span class="line" data-in="0.4"><em>po remoncie?</em></span>
+    </h2>
+    <p class="body" data-in="0.8">Zanim podpiszesz akt notarialny albo umowę najmu, sprawdź, czy świadectwo jest nadal ważne.</p>
+    <div class="doc-pos">
+      <div class="doc" data-in="1.2" data-fx="tilt" data-dur="0.8">
+        <div class="doc-title">ŚWIADECTWO CHARAKTERYSTYKI ENERGETYCZNEJ</div>
+        <div class="doc-line" style="width:90%"></div>
+        <div class="doc-line" style="width:70%"></div>
+        <div class="doc-scale">
+          <div style="width:30%;background:#1a9850"></div>
+          <div style="width:40%;background:#66bd63"></div>
+          <div style="width:50%;background:#a6d96a"></div>
+          <div style="width:60%;background:#d9c83a"></div>
+          <div style="width:70%;background:#fdae61"></div>
+          <div style="width:80%;background:#f46d43"></div>
+          <div style="width:90%;background:#d73027"></div>
+        </div>
+        <div class="doc-line" style="width:80%;margin-top:26px"></div>
+        <div class="badge-pos">
+          <div class="badge" data-in="1.8" data-fx="pop" data-dur="0.5" data-ease="back">
+            <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Wezwanie do działania -->
+  <section class="scene" data-start="19.0" data-end="999">
+    <h2 class="h h2">
+      <span class="line" data-in="0.1">Potrzebujesz</span>
+      <span class="line" data-in="0.25">nowego</span>
+      <span class="line" data-in="0.4"><em>świadectwa?</em></span>
+    </h2>
+    <div class="card" data-in="0.8">
+      <div class="card-k">Zamów online</div>
+      <div class="card-site">swiadectwa-energetyczne24.pl</div>
+      <div class="card-tel">
+        <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+        793 065 295
+      </div>
+    </div>
+    <div class="hscale">
+      <div data-in="1.3" style="background:#1a9850">A</div>
+      <div data-in="1.37" style="background:#66bd63">B</div>
+      <div data-in="1.44" style="background:#a6d96a">C</div>
+      <div data-in="1.51" style="background:#d9c83a">D</div>
+      <div data-in="1.58" style="background:#fdae61">E</div>
+      <div data-in="1.65" style="background:#f46d43">F</div>
+      <div data-in="1.72" style="background:#d73027">G</div>
+    </div>
+  </section>
+
+  <div class="footer">
+    <span>swiadectwa-energetyczne24.pl</span>
+    <span>793 065 295</span>
+  </div>
+
+<script>
+(function () {
+  const clamp = x => Math.max(0, Math.min(1, x));
+  const EASE = {
+    linear: p => p,
+    out: p => 1 - Math.pow(1 - p, 3),
+    inout: p => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2,
+    back: p => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); },
+  };
+  const duration = parseFloat(document.body.dataset.duration || "15");
+  const scenes = [...document.querySelectorAll(".scene")];
+  const items = [...document.querySelectorAll("[data-in]")].map(el => {
+    const scene = el.closest(".scene");
+    return {
+      el,
+      start: (scene ? parseFloat(scene.dataset.start) : 0) + parseFloat(el.dataset.in),
+      dur: parseFloat(el.dataset.dur || "0.6"),
+      ease: EASE[el.dataset.ease || "out"],
+      fx: el.dataset.fx || "up",
+    };
+  });
+  const glow = document.querySelector(".glow");
+
+  function setTime(t) {
+    for (const s of scenes) {
+      const start = parseFloat(s.dataset.start), end = parseFloat(s.dataset.end);
+      const q = clamp((t - end) / 0.35);
+      s.style.opacity = t < start ? 0 : 1 - q;
+      s.style.transform = `translateY(${-q * 40}px)`;
+    }
+    for (const it of items) {
+      const lin = clamp((t - it.start) / it.dur);
+      const p = it.ease(lin);
+      const o = clamp(lin * 1.6);
+      const el = it.el;
+      el.style.setProperty("--p", p);
+      switch (it.fx) {
+        case "var": break;
+        case "none": el.style.opacity = o; break;
+        case "left": el.style.opacity = o; el.style.transform = `translateX(${(1 - p) * -90}px)`; break;
+        case "right": el.style.opacity = o; el.style.transform = `translateX(${(1 - p) * 140}px)`; break;
+        case "pop": el.style.opacity = o; el.style.transform = `scale(${0.6 + 0.4 * EASE.back(lin)})`; break;
+        case "drop": el.style.opacity = o; el.style.transform = `translateY(${(1 - p) * -70}px)`; break;
+        case "tilt": el.style.opacity = o; el.style.transform = `translateY(${(1 - p) * 120}px) rotate(${-4 - (1 - p) * 8}deg)`; break;
+        default: el.style.opacity = o; el.style.transform = `translateY(${(1 - p) * 50}px)`;
+      }
+    }
+    if (glow) glow.style.transform = `translate(${Math.sin(t * 0.45) * 40}px, ${Math.cos(t * 0.35) * 30}px)`;
+  }
+
+  window.REEL = { duration, setTime };
+  setTime(0);
+  if (!window.__RENDER) {
+    const t0 = performance.now();
+    const loop = now => { setTime(((now - t0) / 1000) % duration); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>
