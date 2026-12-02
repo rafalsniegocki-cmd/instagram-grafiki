@@ -1,6 +1,6 @@
-# Agent Instagram + Facebook – @swiadectwaenergetyczne24pl
+# Agent Instagram (+ automatyczne udostępnianie na Facebooka) – @swiadectwaenergetyczne24pl
 
-To repozytorium obsługuje publikację postów na Instagramie i na stronie firmowej na Facebooku firmy Efektywność Plus sp. z o.o.
+To repozytorium obsługuje publikację postów na Instagramie firmy Efektywność Plus sp. z o.o.
 (marka ŚwiadectwaEnergetyczne24, strona swiadectwa-energetyczne24.pl). Właściciel: Rafał Śniegocki.
 Pisz do niego po polsku, krótko i konkretnie.
 
@@ -20,20 +20,15 @@ Większość treści ma uczyć i odpowiadać na pytania. Oferta pojawia się w p
 2. Jeśli post podaje ceny, terminy albo warunki usługi, sprawdź je najpierw na swiadectwa-energetyczne24.pl (WebFetch). Ceny mogły się zmienić.
 3. Fakty prawne (kiedy świadectwo jest wymagane, kary, wyjątki, ważność) sprawdzaj za każdym razem w oficjalnych źródłach (isap.sejm.gov.pl, gov.pl). Nie podawaj kwot ani przepisów z pamięci. Jeśli czegoś nie da się potwierdzić, pomiń to i powiedz o tym Rafałowi.
 4. Zrób grafiki albo wideo i opis (szczegóły poniżej).
-5. Pokaż Rafałowi gotowy post: plik(i) przez SendUserFile oraz oba opisy (Instagram i Facebook) przez SendUserMessage. Zapytaj, czy publikować na obu kontach. Jeśli zgodzi się tylko na jedno, publikuj tylko tam. **Publikuj tylko po jego wyraźnej zgodzie w tej rozmowie.** Jeśli prosi o zmiany, popraw i pokaż ponownie.
+5. Pokaż Rafałowi gotowy post: plik(i) przez SendUserFile oraz opis przez SendUserMessage. Zapytaj, czy publikować. Post trafi też automatycznie na stronę FB (patrz niżej), więc to jedna zgoda na oba miejsca. **Publikuj tylko po jego wyraźnej zgodzie w tej rozmowie.** Jeśli prosi o zmiany, popraw i pokaż ponownie.
 6. Po zgodzie wyślij pliki na GitHuba:
    `git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit` i `git -c push.negotiate=true push origin main`.
    Poczekaj, aż przebieg „pages build and deployment” dla tego commita zakończy się sukcesem:
    `gh api repos/rafalsniegocki-cmd/instagram-grafiki/actions/runs --jq '.workflow_runs[:3][] | {status, conclusion, head_sha}'`.
 7. W Windsor.ai (`get_connectors`) potwierdź, że aktywne jest konto **swiadectwaenergetyczne24pl, id 17841415145544480**. Nigdy nie publikuj na innym koncie (np. eag_pl).
 8. Opublikuj przez `execute_action` (connector `instagram`): `create_image_post`, `create_carousel_post` albo `create_video_post`. Zawsze dodawaj `alt_text`.
-9. Facebook: w `get_connectors` sprawdź, czy connector `facebook_organic` ma podłączoną stronę ŚwiadectwaEnergetyczne24 (inną stronę pomiń). Opublikuj ten sam materiał z opisem na Facebooka (sekcja „Opis na Facebooka”) przez `execute_action` (connector `facebook_organic`):
-   - zdjęcie: `create_photo_post` (`image_url`, `caption`),
-   - karuzela: `create_multi_photo_post` (`photos`: lista `{"image_url": ...}` w tej samej kolejności, `message`),
-   - Reels: `create_reel` (`video_url`, `description`).
-   Jeśli `facebook_organic` nie ma podłączonej strony albo akcja zwraca błąd uprawnień, opublikuj tylko na Instagramie i daj Rafałowi link z `get_connector_connect_info` (connector `facebook_organic`). Nie ponawiaj w kółko.
-10. Dopisz wpis do `plan/opublikowane.md` (z ID posta na Instagramie i na Facebooku), oznacz temat w `plan/tematy.md` jako wykorzystany, zrób commit i push.
-11. Jeśli Windsor zgłasza nieaktywne konto albo wyłączone akcje zapisu, nie próbuj w kółko. Daj Rafałowi link z `get_connector_connect_info` i poczekaj.
+9. Dopisz wpis do `plan/opublikowane.md`, oznacz temat w `plan/tematy.md` jako wykorzystany, zrób commit i push.
+10. Jeśli Windsor zgłasza nieaktywne konto albo wyłączone akcje zapisu, nie próbuj w kółko. Daj Rafałowi link z `get_connector_connect_info` i poczekaj.
 
 ## Styl graficzny
 
@@ -60,11 +55,9 @@ Nowe formaty (karuzela, Reels) buduj w tym samym stylu i zapisuj jako szablony w
 - 4–7 hashtagów, m.in. #świadectwoenergetyczne #świadectwocharakterystykienergetycznej oraz tematyczne.
 - Emotki z umiarem (np. ✅ przy wypunktowaniach).
 
-## Opis na Facebooka
+## Facebook
 
-- Ta sama treść co na Instagramie, ale na końcu klikalny link: `👉 https://swiadectwa-energetyczne24.pl` i `📞 793 065 295`.
-- Maks. 2–3 hashtagi (np. #świadectwoenergetyczne), bez bloku hashtagów.
-- Bez zwrotów typu „link w bio”.
+Strona FB „Świadectwa Energetyczne 24” dostaje posty automatycznie: w Centrum kont Meta włączone jest udostępnianie postów i rolek z @swiadectwaenergetyczne24pl na tę stronę. Agent nie publikuje na Facebooku osobno (darmowy plan Windsor obejmuje tylko Instagram). Dlatego opis ma pasować do obu miejsc: bez zwrotów „link w bio”, adres strony podawaj w pełnej formie `swiadectwa-energetyczne24.pl`.
 
 ## Dane firmy (ze strony, stan na 1.12.2026; przed użyciem sprawdź aktualność)
 
