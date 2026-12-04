@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<!-- Post z ofertą: nagłówek + 4 kafelki (rodzaj obiektu i cena). Styl jak oferta.html. -->
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1350px; }
+  body {
+    font-family: "Inter", "Poppins", sans-serif;
+    background: #0f2a2e;
+    color: #f4f7f5;
+    position: relative;
+    overflow: hidden;
+  }
+  .glow {
+    position: absolute; width: 900px; height: 900px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(46,170,110,0.28) 0%, rgba(46,170,110,0) 65%);
+    top: -260px; right: -320px;
+  }
+  .wrap { position: relative; padding: 84px 84px 0 84px; height: 100%; }
+  .brand {
+    font-family: "Poppins", sans-serif; font-weight: 600; font-size: 30px;
+    letter-spacing: 0.2px; color: #cfe9dc;
+  }
+  .brand b { color: #3fc283; font-weight: 700; }
+  h1 {
+    font-family: "Poppins", sans-serif; font-weight: 700;
+    font-size: 92px; line-height: 1.04; margin-top: 104px; max-width: 640px;
+    letter-spacing: -1.5px;
+  }
+  h1 em { font-style: normal; color: #3fc283; }
+  .lead {
+    margin-top: 34px; max-width: 600px;
+    font-size: 36px; line-height: 1.3; font-weight: 500; color: #e3efe9;
+  }
+  .lead b { color: #f4f7f5; font-weight: 700; }
+  .grid {
+    margin-top: 72px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  }
+  .tile {
+    height: 188px; border-radius: 24px; padding: 0 30px;
+    background: rgba(244,247,245,0.06);
+    border: 2px solid rgba(63,194,131,0.32);
+    display: flex; align-items: center; gap: 26px;
+  }
+  .icon {
+    flex: 0 0 92px; height: 92px; border-radius: 20px;
+    background: rgba(63,194,131,0.14);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .icon svg { width: 60px; height: 60px; }
+  .txt { display: flex; flex-direction: column; gap: 4px; }
+  .name { font-size: 32px; font-weight: 600; color: #e3efe9; line-height: 1.15; }
+  .cost {
+    font-family: "Poppins", sans-serif; font-weight: 700; font-size: 56px;
+    color: #3fc283; letter-spacing: -0.5px; line-height: 1.05;
+  }
+  .cost small { font-size: 26px; font-weight: 600; color: #cfe9dc; margin-left: 8px; letter-spacing: 0; }
+  .note {
+    margin-top: 56px; display: flex; gap: 34px; flex-wrap: wrap;
+    font-size: 32px; font-weight: 500; color: #e3efe9;
+  }
+  .note span { display: inline-flex; align-items: center; gap: 14px; }
+  .note span::before {
+    content: ""; flex: 0 0 36px; height: 36px; border-radius: 50%;
+    background: #3fc283 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M5 12.5l4.2 4.2L19 7' fill='none' stroke='%230f2a2e' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/22px no-repeat;
+  }
+  .scale {
+    position: absolute; right: 84px; top: 216px; display: flex; flex-direction: column; gap: 10px;
+    align-items: flex-end;
+  }
+  .bar {
+    height: 42px; border-radius: 6px 0 0 6px; position: relative;
+    font-family: "Poppins", sans-serif; font-weight: 700; font-size: 26px; color: #fff;
+    display: flex; align-items: center; padding-left: 14px;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%);
+    padding-right: 26px;
+  }
+  .footer {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 128px;
+    background: #3fc283; color: #0f2a2e;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 84px;
+    font-family: "Poppins", sans-serif; font-weight: 600; font-size: 34px;
+  }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="brand">Świadectwa<b>Energetyczne</b>24</div>
+    <h1>Jedna cena. <em>Każdy obiekt.</em></h1>
+    <p class="lead">Bez dopłat za metraż czy rodzaj nieruchomości.</p>
+
+    <div class="grid">
+      <div class="tile">
+        <div class="icon"><!-- mieszkanie: blok -->
+          <svg viewBox="0 0 48 48" fill="none" stroke="#3fc283" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="10" y="6" width="28" height="36" rx="2"/>
+            <path d="M17 14h4M27 14h4M17 22h4M27 22h4M17 30h4M27 30h4M21 42v-6h6v6"/>
+          </svg>
+        </div>
+        <div class="txt"><div class="name">Mieszkanie</div><div class="cost">99 zł<small>brutto</small></div></div>
+      </div>
+      <div class="tile">
+        <div class="icon"><!-- dom -->
+          <svg viewBox="0 0 48 48" fill="none" stroke="#3fc283" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 22L24 8l18 14"/>
+            <path d="M11 19v22h26V19"/>
+            <path d="M20 41V29h8v12"/>
+          </svg>
+        </div>
+        <div class="txt"><div class="name">Dom</div><div class="cost">99 zł<small>brutto</small></div></div>
+      </div>
+      <div class="tile">
+        <div class="icon"><!-- lokal użytkowy: sklep z markizą -->
+          <svg viewBox="0 0 48 48" fill="none" stroke="#3fc283" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 8h32l3 10H5z"/>
+            <path d="M5 18c0 3 2.5 5 5.5 5s5.5-2 5.5-5c0 3 2.5 5 5.5 5h5c3 0 5.5-2 5.5-5 0 3 2.5 5 5.5 5S43 21 43 18"/>
+            <path d="M9 23v19h30V23"/>
+            <path d="M20 42V32h8v10"/>
+          </svg>
+        </div>
+        <div class="txt"><div class="name">Lokal użytkowy</div><div class="cost">99 zł<small>brutto</small></div></div>
+      </div>
+      <div class="tile">
+        <div class="icon"><!-- biuro: teczka -->
+          <svg viewBox="0 0 48 48" fill="none" stroke="#3fc283" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="14" width="36" height="26" rx="3"/>
+            <path d="M18 14v-4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4"/>
+            <path d="M6 25h36M21 25v4h6v-4"/>
+          </svg>
+        </div>
+        <div class="txt"><div class="name">Biuro</div><div class="cost">99 zł<small>brutto</small></div></div>
+      </div>
+    </div>
+
+    <div class="note">
+      <span>PDF w 6 godzin</span>
+      <span>Wpis do rejestru CRCEB</span>
+    </div>
+
+    <div class="scale">
+      <div class="bar" style="width:104px;background:#1a9850">A</div>
+      <div class="bar" style="width:124px;background:#66bd63">B</div>
+      <div class="bar" style="width:144px;background:#a6d96a">C</div>
+      <div class="bar" style="width:164px;background:#d9c83a">D</div>
+      <div class="bar" style="width:184px;background:#fdae61">E</div>
+      <div class="bar" style="width:204px;background:#f46d43">F</div>
+      <div class="bar" style="width:224px;background:#d73027">G</div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>swiadectwa-energetyczne24.pl</span>
+    <span>793 065 295</span>
+  </div>
+</body>
+</html>
