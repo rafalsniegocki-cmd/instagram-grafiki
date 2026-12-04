@@ -29,7 +29,7 @@ Oznaczaj wykorzystane tematy jako `[x]` i dopisuj datę. Każdy fakt prawny spra
 ## Piątek – oferta i pytania klientów
 
 - [x] Oferta: każde świadectwo w PDF za 99 zł brutto (2026-12-01)
-- [ ] Jedna cena dla mieszkania, domu i lokalu
+- [x] Jedna cena dla mieszkania, domu i lokalu (2026-12-04)
 - [ ] Jak wygląda zamówienie od płatności do PDF-a
 - [ ] Pytanie klienta: czy świadectwo w PDF jest ważne?
 - [ ] Obsługujemy całą Polskę
