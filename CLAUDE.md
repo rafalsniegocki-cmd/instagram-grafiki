@@ -21,8 +21,10 @@ Większość treści ma uczyć i odpowiadać na pytania. Oferta pojawia się w p
 3. Fakty prawne (kiedy świadectwo jest wymagane, kary, wyjątki, ważność) sprawdzaj za każdym razem w oficjalnych źródłach (isap.sejm.gov.pl, gov.pl). Nie podawaj kwot ani przepisów z pamięci. Jeśli czegoś nie da się potwierdzić, pomiń to i powiedz o tym Rafałowi.
 4. Zrób grafiki albo wideo i opis (szczegóły poniżej).
 5. Pokaż Rafałowi gotowy post: plik(i) przez SendUserFile oraz opis przez SendUserMessage. Zapytaj, czy publikować. Post trafi też automatycznie na stronę FB (patrz niżej), więc to jedna zgoda na oba miejsca. **Publikuj tylko po jego wyraźnej zgodzie w tej rozmowie.** Jeśli prosi o zmiany, popraw i pokaż ponownie.
-6. Po zgodzie wyślij pliki na GitHuba:
-   `git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit` i `git -c push.negotiate=true push origin main`.
+   Szkic zabezpiecz od razu (na wypadek wygaśnięcia sesji przed odpowiedzią Rafała): commit na gałęzi `szkic/RRRR-MM-DD-temat` i push tej gałęzi (`git -c push.negotiate=true push -u origin szkic/...`). Nigdy na `main` przed zgodą – `main` uruchamia GitHub Pages. (Zatwierdzone przez Rafała 4.12.2026).
+6. Po zgodzie wyślij pliki na GitHuba: przejdź na `main`, `git merge --ff-only szkic/...` (albo commit, jeśli szkicu nie było) i
+   `git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit` / `git -c push.negotiate=true push origin main`.
+   Gałęzi szkicu agent nie może usunąć na GitHubie (brak uprawnień) – zostaw ją, Rafał kasuje je sam.
    Poczekaj, aż przebieg „pages build and deployment” dla tego commita zakończy się sukcesem:
    `gh api repos/rafalsniegocki-cmd/instagram-grafiki/actions/runs --jq '.workflow_runs[:3][] | {status, conclusion, head_sha}'`.
 7. W Windsor.ai (`get_connectors`) potwierdź, że aktywne jest konto **swiadectwaenergetyczne24pl, id 17841415145544480**. Nigdy nie publikuj na innym koncie (np. eag_pl).
