@@ -4,7 +4,7 @@ Oznaczaj wykorzystane tematy jako `[x]` i dopisuj datę. Każdy fakt prawny spra
 
 ## Poniedziałek – karuzele edukacyjne
 
-- [ ] Kiedy potrzebujesz świadectwa charakterystyki energetycznej (sprzedaż, najem, nowy budynek)
+- [x] Kiedy potrzebujesz świadectwa charakterystyki energetycznej (sprzedaż, najem, nowy budynek) (2026-12-07)
 - [ ] Co oznaczają wskaźniki EP, EK i EU na świadectwie
 - [ ] Jak zamówić świadectwo online – krok po kroku
 - [ ] Brak świadectwa przy sprzedaży lub najmie – co grozi według przepisów

@@ -5,3 +5,4 @@
 | 2026-12-01 | Zdjęcie | Oferta: każde świadectwo w PDF za 99 zł brutto | posty/2026-12-01-oferta | 17942571891403652 |
 | 2026-12-02 | Reels | Świadectwo jest ważne 10 lat – chyba że… | posty/2026-12-02-waznosc-swiadectwa | 18106607288339141 |
 | 2026-12-04 | Zdjęcie | Jedna cena dla mieszkania, domu i lokalu | posty/2026-12-04-jedna-cena | 17904337800609934 |
+| 2026-12-07 | Karuzela (6 slajdów) | Kiedy potrzebujesz świadectwa (sprzedaż, najem, nowy budynek) | posty/2026-12-07-kiedy-swiadectwo | 18485309932115016 |
