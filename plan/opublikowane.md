@@ -6,3 +6,4 @@
 | 2026-12-02 | Reels | Świadectwo jest ważne 10 lat – chyba że… | posty/2026-12-02-waznosc-swiadectwa | 18106607288339141 |
 | 2026-12-04 | Zdjęcie | Jedna cena dla mieszkania, domu i lokalu | posty/2026-12-04-jedna-cena | 17904337800609934 |
 | 2026-12-07 | Karuzela (6 slajdów) | Kiedy potrzebujesz świadectwa (sprzedaż, najem, nowy budynek) | posty/2026-12-07-kiedy-swiadectwo | 18485309932115016 |
+| 2026-12-09 | Reels | Akt notarialny jutro rano? Wersja ekspresowa (149 zł, do 22:00 → PDF do 8:00) | posty/2026-12-09-ekspres | 18130738867915179 |

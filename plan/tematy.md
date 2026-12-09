@@ -19,7 +19,7 @@ Oznaczaj wykorzystane tematy jako `[x]` i dopisuj datę. Każdy fakt prawny spra
 ## Środa – Reels (jedna porada)
 
 - [x] Świadectwo jest ważne 10 lat – chyba że… (2026-12-02)
-- [ ] Akt notarialny jutro rano? Jest na to sposób (wersja ekspresowa)
+- [x] Akt notarialny jutro rano? Jest na to sposób (wersja ekspresowa) (2026-12-09)
 - [ ] Kto może wystawić świadectwo charakterystyki energetycznej
 - [ ] Ile trwa przygotowanie świadectwa
 - [ ] Czy każdy budynek potrzebuje świadectwa? (wyjątki z przepisów)
