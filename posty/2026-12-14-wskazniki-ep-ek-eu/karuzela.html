@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<!--
+  Karuzela 2026-12-14: Co oznaczają wskaźniki EU, EK i EP na świadectwie.
+  Na bazie szablony/karuzela.html. Render:
+    python3 szablony/render_karuzela.py posty/2026-12-14-wskazniki-ep-ek-eu/karuzela.html posty/2026-12-14-wskazniki-ep-ek-eu/
+  Źródła: rozporządzenie MIiR z 27.02.2015 (Dz.U. 2015 poz. 376) ze zmianą z 28.03.2023 (Dz.U. 2023 poz. 697):
+  wzór świadectwa (uwagi 2–5, przypisy 10–11), tabela 1 w pkt 3.1.3 (wi: sieć elektroenergetyczna 2,50; energia słoneczna 0,00).
+-->
+<style>
+  :root {
+    --bg: #0f2a2e; --green: #3fc283; --text: #f4f7f5; --muted: #cfe9dc;
+    --body: #e3efe9; --soft: #9fc2b3;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; }
+  body { background: #081a1d; font-family: "Inter", "Poppins", sans-serif; color: var(--text); }
+
+  .slide {
+    width: 1080px; height: 1350px; position: relative; overflow: hidden;
+    background: var(--bg); margin-bottom: 40px;
+  }
+  .glow {
+    position: absolute; width: 900px; height: 900px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(46,170,110,0.28) 0%, rgba(46,170,110,0) 65%);
+    top: -260px; right: -320px;
+  }
+  .glow.low { top: auto; bottom: -300px; right: auto; left: -360px;
+    background: radial-gradient(circle, rgba(46,170,110,0.20) 0%, rgba(46,170,110,0) 65%); }
+  .wrap { position: relative; padding: 84px 84px 0 84px; height: 100%; }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  .brand {
+    font-family: "Poppins", sans-serif; font-weight: 600; font-size: 30px;
+    letter-spacing: 0.2px; color: var(--muted);
+  }
+  .brand b { color: var(--green); font-weight: 700; }
+  .count {
+    font-family: "Poppins", sans-serif; font-weight: 600; font-size: 26px; color: var(--soft);
+    border: 2px solid rgba(63,194,131,0.35); border-radius: 40px; padding: 6px 20px;
+  }
+  em { font-style: normal; color: var(--green); }
+  .footer {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 128px;
+    background: var(--green); color: var(--bg);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 84px;
+    font-family: "Poppins", sans-serif; font-weight: 600; font-size: 34px;
+  }
+
+  /* okładka */
+  .cover h1 {
+    font-family: "Poppins", sans-serif; font-weight: 700;
+    font-size: 86px; line-height: 1.05; letter-spacing: -1.5px; margin-top: 90px;
+  }
+  .cover .lead { margin-top: 40px; max-width: 860px; font-size: 40px; line-height: 1.3; font-weight: 500; color: var(--body); }
+  .cover .lead b { color: var(--text); font-weight: 700; }
+  .trio { display: flex; align-items: center; gap: 16px; margin-top: 64px; }
+  .tile {
+    flex: 1 1 0; height: 300px; border-radius: 26px; padding: 0 10px;
+    background: rgba(244,247,245,0.06); border: 2px solid rgba(63,194,131,0.32);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  }
+  .tile .big {
+    font-family: "Poppins", sans-serif; font-weight: 700; font-size: 104px; line-height: 1;
+    color: var(--green); letter-spacing: -1px;
+  }
+  .tile .lbl { margin-top: 22px; font-family: "Poppins", sans-serif; font-size: 31px; font-weight: 700; color: var(--text); }
+  .tile .sub { margin-top: 6px; font-size: 25px; font-weight: 500; color: var(--soft); }
+  .arr { flex: 0 0 40px; }
+  .arr svg { width: 40px; height: 40px; display: block; }
+  .unit {
+    position: absolute; left: 84px; bottom: 196px;
+    font-size: 30px; font-weight: 500; color: var(--soft);
+  }
+  .unit b { color: var(--text); font-weight: 700; }
+  .swipe {
+    position: absolute; right: 84px; bottom: 182px;
+    display: inline-flex; align-items: center; gap: 14px;
+    background: var(--green); color: var(--bg); border-radius: 50px; padding: 16px 30px 16px 36px;
+    font-family: "Poppins", sans-serif; font-weight: 700; font-size: 32px;
+  }
+  .swipe svg { width: 36px; height: 36px; }
+
+  /* slajd z treścią */
+  .head { display: flex; align-items: center; gap: 30px; margin-top: 72px; }
+  .num {
+    flex: 0 0 116px; height: 116px; border-radius: 28px; background: var(--green); color: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Poppins", sans-serif; font-weight: 700; font-size: 70px;
+  }
+  .num.t { font-size: 50px; letter-spacing: -0.5px; }
+  .num svg { width: 64px; height: 64px; }
+  .kicker {
+    font-family: "Poppins", sans-serif; font-weight: 700; font-size: 30px; letter-spacing: 3px;
+    color: var(--green); text-transform: uppercase;
+  }
+  .ghost {
+    position: absolute; right: 56px; top: 190px; opacity: 0.09;
+    font-family: "Poppins", sans-serif; font-weight: 700; font-size: 300px; line-height: 1; color: var(--green);
+    letter-spacing: -6px;
+  }
+  .content h2 {
+    font-family: "Poppins", sans-serif; font-weight: 700;
+    font-size: 76px; line-height: 1.06; letter-spacing: -1.2px; margin-top: 42px; max-width: 900px;
+  }
+  .content p.txt { margin-top: 40px; font-size: 38px; line-height: 1.36; font-weight: 500; color: var(--body); max-width: 900px; }
+  .content p.txt b { color: var(--text); font-weight: 700; }
+  ul { list-style: none; margin-top: 44px; }
+  li {
+    font-size: 37px; font-weight: 500; line-height: 1.3; margin-bottom: 24px;
+    display: flex; align-items: flex-start; gap: 24px; color: var(--body);
+  }
+  li b { color: var(--text); font-weight: 700; }
+  li::before {
+    content: ""; flex: 0 0 40px; height: 40px; border-radius: 50%; margin-top: 4px;
+    background: var(--green) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M5 12.5l4.2 4.2L19 7' fill='none' stroke='%230f2a2e' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/24px no-repeat;
+  }
+  .note {
+    margin-top: 22px; border-radius: 24px; padding: 30px 36px;
+    background: rgba(63,194,131,0.10); border: 2px solid rgba(63,194,131,0.32);
+    display: flex; gap: 24px; align-items: flex-start;
+    font-size: 33px; line-height: 1.34; font-weight: 500; color: var(--body);
+  }
+  .note b { color: var(--text); font-weight: 700; }
+  .note .ico {
+    flex: 0 0 48px; height: 48px; border-radius: 50%; border: 3px solid var(--green); color: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Poppins", sans-serif; font-weight: 700; font-size: 30px; margin-top: 0;
+  }
+
+  /* jednostka */
+  .formula {
+    margin-top: 48px; display: flex; align-items: center; gap: 22px;
+    font-family: "Poppins", sans-serif; font-weight: 700; color: var(--text);
+  }
+  .formula .box {
+    border-radius: 22px; padding: 22px 30px; text-align: center;
+    background: rgba(244,247,245,0.06); border: 2px solid rgba(63,194,131,0.32);
+  }
+  .formula .box .v { font-size: 44px; line-height: 1.1; color: var(--green); }
+  .formula .box .d { margin-top: 8px; font-family: "Inter", sans-serif; font-size: 24px; font-weight: 500; color: var(--soft); }
+  .formula .op { font-size: 52px; color: var(--soft); }
+
+  /* współczynniki wi */
+  .wi { margin-top: 30px; display: flex; flex-direction: column; gap: 14px; }
+  .wi .cap { font-size: 30px; font-weight: 600; color: var(--soft); }
+  .wi-row {
+    height: 90px; border-radius: 22px; padding: 0 34px;
+    background: rgba(244,247,245,0.06); border: 2px solid rgba(63,194,131,0.32);
+    display: flex; align-items: center; gap: 26px;
+    font-size: 36px; font-weight: 600; color: var(--text);
+  }
+  .wi-row svg { width: 52px; height: 52px; flex: 0 0 52px; }
+  .wi-row .val {
+    margin-left: auto; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 46px; color: var(--green);
+  }
+
+  /* wykres EP (schemat) */
+  .chart { margin-top: 40px; }
+  .chart .ttl { font-size: 27px; font-weight: 600; color: var(--soft); }
+  .track {
+    position: relative; margin-top: 92px; height: 30px; border-radius: 15px;
+    background: linear-gradient(90deg, #1a9850 0%, #a6d96a 35%, #fdae61 70%, #d73027 100%);
+  }
+  .mk { position: absolute; top: -78px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
+  .mk .t {
+    white-space: nowrap; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 27px;
+    padding: 6px 16px; border-radius: 12px;
+  }
+  .mk .stem { width: 4px; height: 52px; }
+  .mk.req .t { background: var(--text); color: var(--bg); }
+  .mk.req .stem { background: var(--text); }
+  .mk.own .t { background: var(--green); color: var(--bg); }
+  .mk.own .stem { background: var(--green); }
+  .scale-lbl { display: flex; justify-content: space-between; margin-top: 14px; font-size: 25px; font-weight: 500; color: var(--soft); }
+
+  /* CTA */
+  .cta h1 {
+    font-family: "Poppins", sans-serif; font-weight: 700;
+    font-size: 92px; line-height: 1.04; letter-spacing: -1.5px; margin-top: 100px;
+  }
+  .cta .lead { margin-top: 44px; max-width: 880px; font-size: 40px; line-height: 1.3; font-weight: 500; color: var(--body); }
+  .minitrio { display: flex; gap: 16px; margin-top: 46px; }
+  .minitrio div {
+    height: 92px; padding: 0 30px; border-radius: 20px; display: flex; align-items: center; gap: 14px;
+    background: rgba(63,194,131,0.12); border: 2px solid rgba(63,194,131,0.36);
+    font-family: "Poppins", sans-serif; font-weight: 700; font-size: 40px; color: var(--green);
+  }
+  .minitrio div span { font-family: "Inter", sans-serif; font-weight: 500; font-size: 26px; color: var(--soft); }
+  .cards { margin-top: 46px; display: flex; flex-direction: column; gap: 22px; }
+  .card {
+    height: 116px; border-radius: 24px; padding: 0 34px;
+    background: rgba(244,247,245,0.06); border: 2px solid rgba(63,194,131,0.32);
+    display: flex; align-items: center; gap: 28px;
+    font-family: "Poppins", sans-serif; font-weight: 600; font-size: 44px; color: var(--text);
+  }
+  .card .i {
+    flex: 0 0 76px; height: 76px; border-radius: 18px; background: rgba(63,194,131,0.16);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .card .i svg { width: 46px; height: 46px; }
+  .save { margin-top: 40px; display: flex; align-items: center; gap: 18px; font-size: 34px; font-weight: 500; color: var(--muted); }
+  .save svg { width: 40px; height: 40px; }
+</style>
+</head>
+<body>
+
+<!-- ===== 1. Okładka ===== -->
+<section class="slide cover">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="top"><div class="brand">Świadectwa<b>Energetyczne</b>24</div><div class="count">1/7</div></div>
+    <h1>EU, EK, EP – co znaczą <em>liczby na świadectwie?</em></h1>
+    <p class="lead"><b>3 wskaźniki</b> ze świadectwa energetycznego wyjaśnione prostym językiem</p>
+    <div class="trio">
+      <div class="tile"><div class="big">EU</div><div class="lbl">budynek</div><div class="sub">energia użytkowa</div></div>
+      <div class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="#3fc283" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+      <div class="tile"><div class="big">EK</div><div class="lbl">instalacje</div><div class="sub">energia końcowa</div></div>
+      <div class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="#3fc283" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+      <div class="tile"><div class="big">EP</div><div class="lbl">źródło energii</div><div class="sub">energia pierwotna</div></div>
+    </div>
+  </div>
+  <div class="unit">Jednostka: <b>kWh/(m²·rok)</b></div>
+  <div class="swipe">Przesuń
+    <svg viewBox="0 0 24 24" fill="none" stroke="#0f2a2e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+  </div>
+  <div class="footer"><span>swiadectwa-energetyczne24.pl</span><span>793 065 295</span></div>
+</section>
+
+<!-- ===== 2. Jednostka ===== -->
+<section class="slide content">
+  <div class="glow"></div>
+  <div class="ghost">m²</div>
+  <div class="wrap">
+    <div class="top"><div class="brand">Świadectwa<b>Energetyczne</b>24</div><div class="count">2/7</div></div>
+    <div class="head"><div class="num t">m²</div><div class="kicker">Zanim zaczniesz</div></div>
+    <h2>Każdy wskaźnik podaje się w <em>kWh/(m²·rok)</em></h2>
+    <div class="formula">
+      <div class="box"><div class="v">kWh</div><div class="d">energia</div></div>
+      <div class="op">/</div>
+      <div class="box"><div class="v">m²</div><div class="d">pow. ogrzewana<br>lub chłodzona</div></div>
+      <div class="op">/</div>
+      <div class="box"><div class="v">rok</div><div class="d">w ciągu roku</div></div>
+    </div>
+    <p class="txt">Liczy się energię na <b>1 m²</b>, więc porównasz małe mieszkanie z dużym domem.</p>
+    <div class="note" style="margin-top:44px"><div class="ico">✓</div><div>Zasada dla EU, EK i EP: <b>im niższa liczba, tym lepiej.</b></div></div>
+  </div>
+  <div class="footer"><span>swiadectwa-energetyczne24.pl</span><span>793 065 295</span></div>
+</section>
+
+<!-- ===== 3. EU ===== -->
+<section class="slide content">
+  <div class="glow"></div>
+  <div class="ghost">EU</div>
+  <div class="wrap">
+    <div class="top"><div class="brand">Świadectwa<b>Energetyczne</b>24</div><div class="count">3/7</div></div>
+    <div class="head"><div class="num t">EU</div><div class="kicker">Energia użytkowa</div></div>
+    <h2>Ile energii potrzebuje <em>sam budynek</em></h2>
+    <ul>
+      <li><span>Ciepło, które <b>ucieka przez ściany, okna i dach</b> oraz z wentylacją</span></li>
+      <li><span>…pomniejszone o <b>zyski ciepła</b>, np. od słońca</span></li>
+      <li><span>Do tego energia na <b>ciepłą wodę</b> i chłodzenie</span></li>
+      <li><span>Bez strat instalacji – te liczy EK</span></li>
+    </ul>
+    <div class="note"><div class="ico">i</div><div><b>Niskie EU</b> = dobrze ocieplone przegrody, małe straty przez wentylację i dobrze wykorzystane słońce.</div></div>
+  </div>
+  <div class="footer"><span>swiadectwa-energetyczne24.pl</span><span>793 065 295</span></div>
+</section>
+
+<!-- ===== 4. EK ===== -->
+<section class="slide content">
+  <div class="glow"></div>
+  <div class="ghost">EK</div>
+  <div class="wrap">
+    <div class="top"><div class="brand">Świadectwa<b>Energetyczne</b>24</div><div class="count">4/7</div></div>
+    <div class="head"><div class="num t">EK</div><div class="kicker">Energia końcowa</div></div>
+    <h2>Ile energii trzeba <em>dostarczyć do budynku</em></h2>
+    <ul>
+      <li><span>Uwzględnia <b>wszystkie straty i sprawność instalacji</b>: ogrzewania, ciepłej wody, chłodzenia</span></li>
+      <li><span>W budynkach niemieszkalnych także <b>oświetlenia wbudowanego</b></span></li>
+      <li><span>Ten sam budynek ze sprawniejszą instalacją ma <b>niższe EK</b></span></li>
+    </ul>
+    <div class="note"><div class="ico">i</div><div><b>Niskie EK</b> = wysokosprawne instalacje i wysoka efektywność energetyczna budynku.</div></div>
+  </div>
+  <div class="footer"><span>swiadectwa-energetyczne24.pl</span><span>793 065 295</span></div>
+</section>
+
+<!-- ===== 5. EP ===== -->
+<section class="slide content">
+  <div class="glow"></div>
+  <div class="ghost">EP</div>
+  <div class="wrap">
+    <div class="top"><div class="brand">Świadectwa<b>Energetyczne</b>24</div><div class="count">5/7</div></div>
+    <div class="head"><div class="num t">EP</div><div class="kicker">Nieodnawialna energia pierwotna</div></div>
+    <h2>Liczy się też <em>źródło energii</em></h2>
+    <p class="txt" style="margin-top:32px">EP dolicza do energii końcowej <b>nakłady nieodnawialnej energii</b> na wytworzenie i dostarczenie paliwa lub prądu do budynku.</p>
+    <div class="wi">
+      <div class="cap">Współczynnik nakładu w<sub>i</sub> z przepisów, np.:</div>
+      <div class="wi-row">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#3fc283" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M27 4L11 27h12l-3 17 17-24H25z"/></svg>
+        Prąd z sieci <span class="val">2,5</span>
+      </div>
+      <div class="wi-row">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#3fc283" stroke-width="3.2" stroke-linecap="round"><circle cx="24" cy="24" r="8"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.6 10.6l4.2 4.2M33.2 33.2l4.2 4.2M10.6 37.4l4.2-4.2M33.2 14.8l4.2-4.2"/></svg>
+        Energia słoneczna <span class="val">0</span>
+      </div>
+    </div>
+    <div class="note" style="margin-top:26px;padding:24px 36px"><div class="ico">i</div><div>Dlatego <b>ten sam dom może mieć różne EP</b> – zależnie od tego, czym jest ogrzewany.</div></div>
+  </div>
+  <div class="footer"><span>swiadectwa-energetyczne24.pl</span><span>793 065 295</span></div>
+</section>
+
+<!-- ===== 6. Jak czytać ===== -->
+<section class="slide content">
+  <div class="glow low"></div>
+  <div class="wrap">
+    <div class="top"><div class="brand">Świadectwa<b>Energetyczne</b>24</div><div class="count">6/7</div></div>
+    <div class="head">
+      <div class="num"><svg viewBox="0 0 48 48" fill="none" stroke="#0f2a2e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="21" r="13"/><path d="M31 31l11 11"/></svg></div>
+      <div class="kicker">Jak to czytać</div>
+    </div>
+    <h2>Twoje EP <em>obok wymagań</em> z przepisów</h2>
+    <div class="chart">
+      <div class="ttl">Schemat wykresu EP ze świadectwa</div>
+      <div class="track">
+        <div class="mk req" style="left:34%"><div class="t">Wymagania dla nowego budynku</div><div class="stem"></div></div>
+        <div class="mk own" style="left:76%"><div class="t">Twój budynek</div><div class="stem"></div></div>
+      </div>
+      <div class="scale-lbl"><span>mniej energii</span><span>więcej energii</span></div>
+    </div>
+    <ul style="margin-top:36px">
+      <li><span>Te wymagania muszą spełniać tylko <b>budynki nowo wznoszone</b></span></li>
+      <li><span>Starsze mieszkanie może mieć EP <b>powyżej tej kreski</b></span></li>
+      <li><span>Na świadectwie są też: emisja CO₂, udział OZE i <b>zalecenia, co poprawić</b></span></li>
+    </ul>
+  </div>
+  <div class="footer"><span>swiadectwa-energetyczne24.pl</span><span>793 065 295</span></div>
+</section>
+
+<!-- ===== 7. CTA ===== -->
+<section class="slide cta">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="top"><div class="brand">Świadectwa<b>Energetyczne</b>24</div><div class="count">7/7</div></div>
+    <h1>Chcesz poznać <em>wskaźniki swojego mieszkania?</em></h1>
+    <p class="lead">Zamów świadectwo charakterystyki energetycznej online.</p>
+    <div class="minitrio">
+      <div>EU <span>budynek</span></div>
+      <div>EK <span>instalacje</span></div>
+      <div>EP <span>źródło</span></div>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="i"><svg viewBox="0 0 48 48" fill="none" stroke="#3fc283" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c5 5 7 11 7 17s-2 12-7 17c-5-5-7-11-7-17s2-12 7-17z"/></svg></div>
+        swiadectwa-energetyczne24.pl
+      </div>
+      <div class="card">
+        <div class="i"><svg viewBox="0 0 48 48" fill="none" stroke="#3fc283" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6h6l3 9-4.5 3a24 24 0 0 0 11.5 11.5l3-4.5 9 3v6a4 4 0 0 1-4 4C21 38 10 27 10 10a4 4 0 0 1 4-4z"/></svg></div>
+        793 065 295
+      </div>
+    </div>
+    <div class="save">
+      <svg viewBox="0 0 48 48" fill="none" stroke="#3fc283" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 6h22v36l-11-8-11 8z"/></svg>
+      Zapisz post, żeby mieć go pod ręką
+    </div>
+  </div>
+  <div class="footer"><span>swiadectwa-energetyczne24.pl</span><span>793 065 295</span></div>
+</section>
+
+</body>
+</html>
