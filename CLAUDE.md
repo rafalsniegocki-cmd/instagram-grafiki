@@ -61,6 +61,14 @@ Nowe formaty (karuzela, Reels) buduj w tym samym stylu i zapisuj jako szablony w
 
 Strona FB „Świadectwa Energetyczne 24” dostaje posty automatycznie: w Centrum kont Meta włączone jest udostępnianie postów i rolek z @swiadectwaenergetyczne24pl na tę stronę. Agent nie publikuje na Facebooku osobno (darmowy plan Windsor obejmuje tylko Instagram). Dlatego opis ma pasować do obu miejsc: bez zwrotów „link w bio”, adres strony podawaj w pełnej formie `swiadectwa-energetyczne24.pl`.
 
+## Promowanie postów (reklamy Meta)
+
+Rafał promuje opublikowane posty płatnie, więc każdy post musi też przejść weryfikację reklam Meta. Od 6.10.2025 Meta nie wyświetla w UE reklam o tematyce społecznej, wyborczej i politycznej i odrzuca takie promocje. (Zasada zatwierdzona przez Rafała 16.12.2026).
+- W grafice, filmie i opisie nie pisz o ministrach, rządzie ani urzędach (np. „wpisana przez ministra”) ani o przestępstwach, skazaniu czy karalności.
+- Przepisy, numery artykułów i kary (np. grzywna) mogą zostać: posty z 7.12 i 9.12 je zawierały i ich promocja przeszła.
+- Jeśli temat dotyka tych kwestii, opisz je ogólnie, np. „osoba z uprawnieniami, wpisana do wykazu”, „spełnia wymagania z ustawy”. Fakty prawne nadal sprawdzaj w oficjalnych źródłach.
+- Przykład odrzucenia: Reels 16.12.2026 „Kto może wystawić świadectwo” (kategoria Ads About Social Issues, Elections or Politics). W filmie były zwroty „wpisana przez ministra” i „nie był skazany za określone przestępstwa”.
+
 ## Dane firmy (ze strony, stan na 1.12.2026; przed użyciem sprawdź aktualność)
 
 - 99 zł brutto: PDF na e-mail w 6 godzin (licząc od rozmowy z klientem), ta sama cena dla każdej nieruchomości.
