@@ -20,7 +20,7 @@ Oznaczaj wykorzystane tematy jako `[x]` i dopisuj datę. Każdy fakt prawny spra
 
 - [x] Świadectwo jest ważne 10 lat – chyba że… (2026-12-02)
 - [x] Akt notarialny jutro rano? Jest na to sposób (wersja ekspresowa) (2026-12-09)
-- [ ] Kto może wystawić świadectwo charakterystyki energetycznej
+- [x] Kto może wystawić świadectwo charakterystyki energetycznej (2026-12-16)
 - [ ] Ile trwa przygotowanie świadectwa
 - [ ] Czy każdy budynek potrzebuje świadectwa? (wyjątki z przepisów)
 - [ ] PDF czy oryginał na papierze – co wybrać

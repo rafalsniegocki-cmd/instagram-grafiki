@@ -9,3 +9,4 @@
 | 2026-12-09 | Reels | Akt notarialny jutro rano? Wersja ekspresowa (149 zł, do 22:00 → PDF do 8:00) | posty/2026-12-09-ekspres | 18130738867915179 |
 | 2026-12-11 | Zdjęcie | Od płatności do PDF-a – zamówienie w 4 krokach (99/123/149 zł) | posty/2026-12-11-od-platnosci-do-pdf | 18178786975457642 |
 | 2026-12-14 | Karuzela (7 slajdów) | Co oznaczają wskaźniki EU, EK i EP na świadectwie | posty/2026-12-14-wskazniki-ep-ek-eu | 18144409165622186 |
+| 2026-12-16 | Reels | Kto może wystawić świadectwo (osoba uprawniona, wymagania z art. 17, zakaz dla właściciela z art. 16) | posty/2026-12-16-kto-moze-wystawic | 18613648987065996 |
