@@ -10,3 +10,4 @@
 | 2026-12-11 | Zdjęcie | Od płatności do PDF-a – zamówienie w 4 krokach (99/123/149 zł) | posty/2026-12-11-od-platnosci-do-pdf | 18178786975457642 |
 | 2026-12-14 | Karuzela (7 slajdów) | Co oznaczają wskaźniki EU, EK i EP na świadectwie | posty/2026-12-14-wskazniki-ep-ek-eu | 18144409165622186 |
 | 2026-12-16 | Reels | Kto może wystawić świadectwo (osoba uprawniona, wymagania z art. 17, zakaz dla właściciela z art. 16) | posty/2026-12-16-kto-moze-wystawic | 18613648987065996 |
+| 2026-12-18 | Zdjęcie | Pytanie klienta: czy świadectwo w PDF jest ważne? (art. 5, 11, 14; bez cen – strona firmy niedostępna przy weryfikacji) | posty/2026-12-18-pdf-wazny | 18106227632533552 |
