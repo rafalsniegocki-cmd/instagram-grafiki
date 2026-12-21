@@ -7,7 +7,7 @@ Oznaczaj wykorzystane tematy jako `[x]` i dopisuj datę. Każdy fakt prawny spra
 - [x] Kiedy potrzebujesz świadectwa charakterystyki energetycznej (sprzedaż, najem, nowy budynek) (2026-12-07)
 - [x] Co oznaczają wskaźniki EP, EK i EU na świadectwie (2026-12-14)
 - [ ] Jak zamówić świadectwo online – krok po kroku
-- [ ] Brak świadectwa przy sprzedaży lub najmie – co grozi według przepisów
+- [x] Brak świadectwa przy sprzedaży lub najmie – co grozi według przepisów (2026-12-21)
 - [ ] Świadectwo a akt notarialny – co musi wiedzieć sprzedający
 - [ ] 5 mitów o świadectwach energetycznych
 - [ ] Jakie informacje o nieruchomości przygotować do świadectwa

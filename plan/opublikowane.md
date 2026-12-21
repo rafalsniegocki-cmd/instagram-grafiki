@@ -11,3 +11,4 @@
 | 2026-12-14 | Karuzela (7 slajdów) | Co oznaczają wskaźniki EU, EK i EP na świadectwie | posty/2026-12-14-wskazniki-ep-ek-eu | 18144409165622186 |
 | 2026-12-16 | Reels | Kto może wystawić świadectwo (osoba uprawniona, wymagania z art. 17, zakaz dla właściciela z art. 16) | posty/2026-12-16-kto-moze-wystawic | 18613648987065996 |
 | 2026-12-18 | Zdjęcie | Pytanie klienta: czy świadectwo w PDF jest ważne? (art. 5, 11, 14; bez cen – strona firmy niedostępna przy weryfikacji) | posty/2026-12-18-pdf-wazny | 18106227632533552 |
+| 2026-12-21 | Karuzela (7 slajdów) | Brak świadectwa przy sprzedaży lub najmie – co mówią przepisy (art. 11, 14, 41; grzywna 20–5000 zł wg art. 24 § 1 KW; bez cen – strona firmy niedostępna przy weryfikacji, temat „Jak zamówić online” odłożony) | posty/2026-12-21-brak-swiadectwa | 18112390868257006 |
