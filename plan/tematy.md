@@ -22,7 +22,7 @@ Oznaczaj wykorzystane tematy jako `[x]` i dopisuj datę. Każdy fakt prawny spra
 - [x] Akt notarialny jutro rano? Jest na to sposób (wersja ekspresowa) (2026-12-09)
 - [x] Kto może wystawić świadectwo charakterystyki energetycznej (2026-12-16)
 - [ ] Ile trwa przygotowanie świadectwa
-- [ ] Czy każdy budynek potrzebuje świadectwa? (wyjątki z przepisów)
+- [x] Czy każdy budynek potrzebuje świadectwa? (wyjątki z przepisów) (2026-12-23)
 - [ ] PDF czy oryginał na papierze – co wybrać
 - [ ] Najczęstszy błąd sprzedających mieszkanie
 
