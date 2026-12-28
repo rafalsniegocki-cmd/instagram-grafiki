@@ -8,7 +8,7 @@ Oznaczaj wykorzystane tematy jako `[x]` i dopisuj datę. Każdy fakt prawny spra
 - [x] Co oznaczają wskaźniki EP, EK i EU na świadectwie (2026-12-14)
 - [ ] Jak zamówić świadectwo online – krok po kroku
 - [x] Brak świadectwa przy sprzedaży lub najmie – co grozi według przepisów (2026-12-21)
-- [ ] Świadectwo a akt notarialny – co musi wiedzieć sprzedający
+- [x] Świadectwo a akt notarialny – co musi wiedzieć sprzedający (2026-12-28)
 - [ ] 5 mitów o świadectwach energetycznych
 - [ ] Jakie informacje o nieruchomości przygotować do świadectwa
 - [ ] Świadectwo dla lokalu użytkowego i biura
