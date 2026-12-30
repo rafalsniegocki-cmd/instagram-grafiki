@@ -24,7 +24,7 @@ Oznaczaj wykorzystane tematy jako `[x]` i dopisuj datę. Każdy fakt prawny spra
 - [ ] Ile trwa przygotowanie świadectwa
 - [x] Czy każdy budynek potrzebuje świadectwa? (wyjątki z przepisów) (2026-12-23)
 - [ ] PDF czy oryginał na papierze – co wybrać
-- [ ] Najczęstszy błąd sprzedających mieszkanie
+- [x] Najczęstszy błąd sprzedających mieszkanie (2026-12-30: stare świadectwo z szuflady – ważność 10 lat)
 
 ## Piątek – oferta i pytania klientów
 
